@@ -22,7 +22,7 @@ So far, the following LLM models have been successfully tested with Tip Genius:
 - **NVIDIA Nemotron 3.5 Lightning** (free, via NVIDIA build.nvidia.com)
 - **DeepSeek V4.1 Flash** (via OpenRouter)
 - **Meta Llama 4 Maverick** (via DeepInfra)
-- **Microsoft Phi-4** (via DeepInfra)
+- **Microsoft Phi-4** (via DeepInfra) — disabled in December 2026, see below
 - **Google Gemma 4** (free, via Google AI Studio)
 - **Anthropic Claude Haiku 4.5** (via OpenRouter)
 - **xAI Grok 4.3** (via OpenRouter)
@@ -38,6 +38,14 @@ parameters, with a price ceiling of $0.10 input / $0.40 output per million
 tokens; if no eligible endpoint is available, the request fails rather than
 using a more expensive one. The `Deepseek-Chat` provider key is unchanged, so
 existing predictions and statistics remain under the same model.
+
+DeepInfra is retiring `microsoft/phi-4` on 31 December 2026 and announced
+that subsequent requests will be redirected to Gemma 4, which Tip Genius
+already runs separately. [OpenRouter's Phi-4 listing](https://openrouter.ai/microsoft/phi-4)
+also retires on that date. Phi-4 is disabled in advance to prevent incorrectly
+attributed predictions. Its configuration, `Microsoft-Phi-Medium` identifier,
+logo and historical statistics are retained; re-enable it only if an endpoint
+serves genuine Phi-4 again. No replacement model is added.
 
 Mistral's free tier no longer serves Mistral Medium or Small: since September
 2026 they are provisioned at zero requests per minute
