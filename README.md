@@ -20,7 +20,7 @@ So far, the following LLM models have been successfully tested with Tip Genius:
 - **Mistral Medium 3.5** (via Mistral AI) — no longer in the free tier, see below
 - **OpenAI GPT-OSS 120b** (via OpenRouter)
 - **NVIDIA Nemotron 3.5 Lightning** (free, via NVIDIA build.nvidia.com)
-- **DeepSeek V4.1 Flash** (via DeepSeek)
+- **DeepSeek V4.1 Flash** (via OpenRouter)
 - **Meta Llama 4 Maverick** (via DeepInfra)
 - **Microsoft Phi-4** (via DeepInfra)
 - **Google Gemma 4** (free, via Google AI Studio)
@@ -29,6 +29,15 @@ So far, the following LLM models have been successfully tested with Tip Genius:
 
 Please note that not all of these models are active at the same time — the
 selection is configured in `src/tip_genius/cfg/tip_genius_config.yaml`.
+
+DeepSeek's direct API returned HTTP 402 (insufficient balance) in December
+2026. Tip Genius now routes the same V4.1 Flash model (December 14 snapshot)
+through its existing OpenRouter key, with reasoning disabled and JSON mode
+enabled. OpenRouter prefers lower-priced endpoints that support these request
+parameters, with a price ceiling of $0.10 input / $0.40 output per million
+tokens; if no eligible endpoint is available, the request fails rather than
+using a more expensive one. The `Deepseek-Chat` provider key is unchanged, so
+existing predictions and statistics remain under the same model.
 
 Mistral's free tier no longer serves Mistral Medium or Small: since September
 2026 they are provisioned at zero requests per minute

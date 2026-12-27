@@ -141,7 +141,6 @@ ODDS_API_KEY=your_odds_api_key
 
 ANTHROPIC_API_KEY=your_anthropic_api_key
 DEEPINFRA_API_KEY=your_deepinfra_api_key
-DEEPSEEK_API_KEY=your_deepseek_api_key
 GOOGLE_API_KEY=your_google_api_key
 MISTRAL_API_KEY=your_mistral_api_key
 NVIDIA_API_KEY=your_nvidia_api_key
@@ -170,9 +169,9 @@ Pinned to `^3.4` — v4 introduces breaking changes (new `@source` directive, co
 ## Development Notes
 
 - Always prefer standard Tailwind classes over arbitrary values (e.g. `w-56` not `w-[224px]`) — arbitrary values may be purged
-- **Reasoning Model Support**: OpenRouter reasoning models (GPT-OSS 120b) use `reasoning.effort` parameter; Google Gemma uses native `thinkingConfig` with `thinkingLevel: minimal` option; NVIDIA Nemotron disables thinking via `chat_template_kwargs.enable_thinking: false` (with thinking on it was slow and often returned empty content); Google response parser skips thought parts to extract the actual answer
+- **Reasoning Model Support**: OpenRouter reasoning models (GPT-OSS 120b) use `reasoning.effort` parameter; DeepSeek V4.1 Flash via OpenRouter uses `reasoning.enabled: false`; Google Gemma uses native `thinkingConfig` with `thinkingLevel: minimal` option; NVIDIA Nemotron disables thinking via `chat_template_kwargs.enable_thinking: false` (with thinking on it was slow and often returned empty content); Google response parser skips thought parts to extract the actual answer
 - **Code fence stripping**: `strip_code_fence` in `lib/llm_manager.py` unwraps fenced responses for every provider (some models wrap JSON in ` ```json ` even in JSON mode, which breaks the `literal_eval` in `tip_genius.py`). Unfenced responses pass through unchanged.
-- **Provider keys select the request/response shape**: a key starting with `anthropic` uses the native Anthropic Messages format, `google` uses the Gemini format, everything else uses the OpenAI-compatible format. Name OpenRouter-hosted models `openrouter-*` regardless of who made the model, or the wrong parser is used.
+- **Provider keys select the request/response shape**: a key starting with `anthropic` uses the native Anthropic Messages format, `google` uses the Gemini format, everything else uses the OpenAI-compatible format. Name new OpenRouter-hosted models `openrouter-*` regardless of who made the model, or the wrong parser may be used. `Deepseek-Chat` is an existing exception: its key remains unchanged when routing through OpenRouter because it already uses the compatible parser and its historical data depends on that key.
 - **Model names and logos** live in one list, `public/js/models.js` (`window.TIP_GENIUS_MODELS`), read by the main page's model picker (`main.js`) and the stats dashboard (`dashboard-data.js`); rename a model there only. **Retiring a frontend provider**: set its `offered` to `false` there (keep the entry so the dashboard still names its history); that is enough — `resolveLlmProvider` migrates users whose stored selection is gone.
 - **Dead provider detection**: `_get_dead_providers` flags any provider with zero valid predictions and the workflow exits 1, after the export has been attempted. The report names the dead and healthy providers and points at the job log — it deliberately makes no claim about what reached storage, since the export can fail or partially fail. Partial failures and weeks without fixtures do not trigger it. A total odds API failure is reported separately by `_odds_api_unavailable`.
 - **Odds snapshot logging**: `log_odds_snapshot` in `tip_genius.py` archives the bookmaker odds fed to the LLMs in Blob (see below) and also writes one `ODDS_SNAPSHOT {json}` INFO line per league and run as a cheap second copy. GitHub keeps Actions logs for 90 days only; the log line stays on purpose as a free fallback (`backfill_blob_archive.py` can recover odds from it if a Blob write fails).

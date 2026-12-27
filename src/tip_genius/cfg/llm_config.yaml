@@ -46,18 +46,28 @@ mistral-ministral:
               type: string
 
 deepseek-chat:
-  api_key_env_name: DEEPSEEK_API_KEY
-  base_url: https://api.deepseek.com
+  # Keep the existing provider key for KV and historical dashboard statistics.
+  api_key_env_name: OPENROUTER_API_KEY
+  base_url: https://openrouter.ai/api/v1
   operation: chat/completions
-  model: deepseek-flash # DeepSeek V4.1 Flash; the old name deepseek-v4-flash is retired
+  model: deepseek/deepseek-v4.1-flash-1214
   kwargs:
     temperature: 0.0
     stream: false
     max_tokens: 8192
-    thinking:
-      type: disabled
+    reasoning:
+      enabled: false
     response_format:
       type: json_object
+    provider:
+      sort: price
+      require_parameters: true
+      max_price: # USD per million tokens; allow multiple affordable endpoints
+        prompt: 0.10
+        completion: 0.40
+  optional_headers:
+    HTTP-Referer: 'https://tip-genius.vercel.app'
+    X-Title: 'Tip Genius'
 
 # google-gemini-flash-lite:
 #   api_rate_limit: 8 # requests per minute for free tier
