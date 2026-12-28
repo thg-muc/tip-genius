@@ -13,7 +13,7 @@ llm_provider_options:
   - Deepseek-Chat
   # - Mistral-Ministral # API billing: HTTP 402, no subscription/budget since 27.11.2026
   - Meta-Llama-Mid
-  - Microsoft-Phi-Medium
+  # - Microsoft-Phi-Medium # DeepInfra retires Phi-4 on 31.12.2026 and redirects to Gemma 4
   - OpenRouter-GPT-OSS-Large
   - Nvidia-Nemotron-Lightning
   - Google-Gemma-Medium

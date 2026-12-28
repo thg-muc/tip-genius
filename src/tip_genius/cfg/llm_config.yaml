@@ -81,6 +81,8 @@ deepseek-chat:
 #     response_mime_type: 'application/json'
 
 microsoft-phi-medium:
+  # Disabled: DeepInfra retires Phi-4 on 31.12.2026 and redirects to Gemma 4.
+  # Only re-enable when the endpoint serves genuine Phi-4 (not a fallback model).
   api_key_env_name: DEEPINFRA_API_KEY
   base_url: https://api.deepinfra.com/v1
   operation: openai/chat/completions

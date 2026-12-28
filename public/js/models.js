@@ -47,15 +47,15 @@ window.TIP_GENIUS_MODELS = [
     logo: '/images/llm-logos/Meta.png',
     offered: true,
   },
+
+  // Retired or not offered (kept for the statistics and for re-enabling)
   {
     value: 'Microsoft-Phi-Medium',
     label: 'Phi 4 Medium',
     short: 'Phi',
     logo: '/images/llm-logos/Microsoft.png',
-    offered: true,
+    offered: false,
   },
-
-  // Retired or not offered (kept for the statistics and for re-enabling)
   {
     value: 'Mistral-Ministral',
     label: 'Ministral 14B',
