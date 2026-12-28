@@ -134,8 +134,6 @@ When adding or changing an LLM provider, review the full integration path:
 
 OpenRouter headers are currently configured in `src/tip_genius/cfg/llm_config.yaml` via `optional_headers`.
 
-Do not re-enable a retired provider if its endpoint silently substitutes a different model. DeepInfra announced that Phi-4 requests will redirect to Gemma 4 after 31.12.2026; keep `Microsoft-Phi-Medium` disabled unless genuine Phi-4 is available again. Preserve its provider ID and history.
-
 ## Environment Configuration
 
 ```bash
