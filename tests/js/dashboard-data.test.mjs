@@ -281,10 +281,11 @@ describe('helpers', () => {
     assert.equal(D.escapeHtml('<b>"A" & \'B\'</b>'), '&lt;b&gt;&quot;A&quot; &amp; &#39;B&#39;&lt;/b&gt;')
   })
 
-  test('every model in the sample has a display name', () => {
+  test('every model in the sample has display metadata', () => {
     for (let index = 0; index < SAMPLE.models.length; index++) {
       const info = D.modelInfo(SAMPLE, index)
       assert.ok(info.name && info.short, `no name for ${info.id}`)
+      if (info.kind === 'llm') assert.ok(info.logo, `no logo for ${info.id}`)
     }
   })
 })
