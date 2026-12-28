@@ -39,13 +39,8 @@ tokens; if no eligible endpoint is available, the request fails rather than
 using a more expensive one. The `Deepseek-Chat` provider key is unchanged, so
 existing predictions and statistics remain under the same model.
 
-DeepInfra is retiring `microsoft/phi-4` on 31 December 2026 and announced
-that subsequent requests will be redirected to Gemma 4, which Tip Genius
-already runs separately. [OpenRouter's Phi-4 listing](https://openrouter.ai/microsoft/phi-4)
-also retires on that date. Phi-4 is disabled in advance to prevent incorrectly
-attributed predictions. Its configuration, `Microsoft-Phi-Medium` identifier,
-logo and historical statistics are retained; re-enable it only if an endpoint
-serves genuine Phi-4 again. No replacement model is added.
+Phi-4 is disabled ahead of DeepInfra's 31 December 2026 retirement and redirect
+to Gemma 4. Historical results remain available.
 
 Mistral's free tier no longer serves Mistral Medium or Small: since September
 2026 they are provisioned at zero requests per minute
